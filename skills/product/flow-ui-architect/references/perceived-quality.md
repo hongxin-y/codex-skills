@@ -20,6 +20,8 @@
 
 用户心理判断必须参考 [user-perception-and-visual-decisions](user-perception-and-visual-decisions.md)：记录假设、可观察信号、反风险和验证方式，不把颜色或风格关联当成确定因果。
 
+如果使用用户的个人配色偏好，逐项核对 [personal-color-preferences](personal-color-preferences.md) 中的精确 hex 值。审美调整不能擅自把固定色阶替换成近似色。
+
 ## 2. 反 AI 味三项测试
 
 - **Deletion test**：删除渐变、发光、装饰图形、重复卡片或浮动元素后，任务是否更清楚？若是，删除或说明保留理由。

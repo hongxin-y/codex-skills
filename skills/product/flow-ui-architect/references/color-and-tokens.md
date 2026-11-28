@@ -6,6 +6,8 @@ Color supports hierarchy, brand character, feedback and accessibility; it cannot
 
 Consider audience, product positioning, environment, content density, existing brand and platform conventions. Do not claim that an industry universally requires a particular color.
 
+When the palette is open, read [personal-color-preferences](personal-color-preferences.md) and include all three exact schemes in the candidate comparison. Preserve the selected scheme's fixed hex values. Add functional companions separately when contrast, status or focus requires them.
+
 ## Token layers
 
 Primitive tokens: neutral and hue scales.

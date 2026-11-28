@@ -83,6 +83,10 @@
 
 - Is there a coherent hierarchy and visual thesis?
 - Is there a documented Visual Context Profile and selected art direction or inherited visual contract?
+- Were the three exact personal palette schemes considered first when the palette was open?
+- Are the selected scheme's fixed hex values preserved exactly in the Visual Grammar Contract and implementation tokens?
+- Does any palette exception document a material contrast, focus, status, brand, platform or comprehension conflict?
+- Are functional text, status and focus companions verified separately from the personal preference tokens?
 - Are psychological assumptions written as bounded hypotheses with observable signals, counter-risks and verification methods?
 - Were materially different candidate directions compared when the visual direction was open?
 - Does the Visual Grammar Contract cover typography, grid, density, palette, shape, surface/depth, imagery, iconography, motion and component variants?

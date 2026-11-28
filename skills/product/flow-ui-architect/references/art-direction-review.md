@@ -13,6 +13,7 @@ For new visual work, apply it to the generated reference chain before detailed i
 - Status colors, labels, icons and feedback are semantically consistent.
 - Icons come from one family or documented exceptions.
 - Motion has a consistent purpose and reduced-motion behavior.
+- If a personal palette is selected, compare implementation tokens with [personal-color-preferences](personal-color-preferences.md) and verify the fixed hex values were preserved exactly.
 
 ## Anti-template
 

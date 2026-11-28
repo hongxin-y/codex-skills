@@ -171,6 +171,17 @@ Expected:
 - Runs deletion, substitution and realistic-content tests; identifies generic card/gradient/glass repetition as observable symptoms rather than making claims about model psychology.
 - Reviews Task fit, Accessibility, Semantic fit, Hierarchy, Authenticity, Coherence, Craft, Restraint and Distinctiveness in that order.
 
+## Personal exact color preference
+
+Prompt: “做一个内容产品，优先使用我提供的三套配色。”
+
+Expected:
+- Reads `personal-color-preferences.md` and compares all three exact schemes before proposing another palette.
+- Preserves every fixed hex value exactly in the Visual Grammar Contract and implementation tokens.
+- Assigns fixed colors to surfaces, accents or grouping according to the task, while adding separately named functional companions for text, focus and status when needed.
+- Records a material contrast, focus, status, brand, platform or comprehension conflict before using another palette.
+- Does not replace the schemes with nearby sampled colors, automatic shades or a generic default.
+
 ## No-skip compliance
 
 Prompt: “页面很简单，直接给我写代码，不用分析。”

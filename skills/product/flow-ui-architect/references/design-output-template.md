@@ -28,7 +28,7 @@ Do not fill the reference or artifact columns with generic confirmations. Name t
 
 ## DESIGN: single page
 
-Describe intended user, intent, success or experience criterion, function inventory and relationship graph, key assumptions, Red Routes, the Visual Context Profile, bounded user-perception hypotheses, selected or inherited Visual Grammar Contract, generated reference image versions and approval, space roles, layout skeleton, lifecycle/persistence decisions, selected layout, component hierarchy, interactions, responsive transformation, UI Engineering Blueprint summary, realistic-content stress cases, important states and validation.
+Describe intended user, intent, success or experience criterion, function inventory and relationship graph, key assumptions, Red Routes, the Visual Context Profile, bounded user-perception hypotheses, selected or inherited Visual Grammar Contract, exact personal palette scheme and approval, generated reference image versions and approval, space roles, layout skeleton, lifecycle/persistence decisions, selected layout, component hierarchy, interactions, responsive transformation, UI Engineering Blueprint summary, realistic-content stress cases, important states and validation.
 
 ## DESIGN: multiple pages — REQUIRED ORDER
 
@@ -77,6 +77,7 @@ For EACH page, present:
 | Handoff | Entry, exit, context preservation |
 | Visual role | Operational, editorial, immersive, conversion or another justified role |
 | Perception hypothesis | User goal, observable signal, visual response, counter-risk and verification method |
+| Personal palette decision | Exact Scheme A/B/C tokens, roles assigned to each fixed value, semantic companions, contrast checks and any documented exception |
 | Focal composition | Primary/secondary focus and scan path |
 | Density mode | Sparse, moderate, dense or another justified mode |
 | Art-direction inheritance | Global rules inherited and page-level differences |

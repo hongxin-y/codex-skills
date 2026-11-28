@@ -41,6 +41,8 @@ For every candidate record:
 - Component treatment: variants for the important controls and data views.
 - Risks and anti-example: where the direction would fail or become a cliché.
 
+When the visual direction is open, include all three exact schemes in [personal-color-preferences](personal-color-preferences.md) before proposing unrelated palette families. State which fixed tokens are used for surfaces, accents and grouping, and explain any material exception.
+
 Select one direction and explain why the others were rejected. A candidate comparison is not required when an existing brand or design system already fixes the direction; in that case record the inherited decision and its constraints.
 
 ## Visual Grammar Contract

@@ -1,5 +1,9 @@
 # Color strategy catalog
 
+## Personal preference palettes
+
+When no stronger product-owned brand or token system fixes the palette, begin with the three exact schemes in [personal-color-preferences](personal-color-preferences.md). Keep their source hex values unchanged. Do not silently replace them with approximate shades or a generic blue, purple or neutral palette.
+
 ## Choose a palette architecture
 
 Start from semantic roles and usage conditions, then choose a palette strategy. Do not start with a favorite hue.

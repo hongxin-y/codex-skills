@@ -1,4 +1,4 @@
-# Flow UI Architect V2.7
+# Flow UI Architect V2.8
 
 A Codex Skill for turning a short product scenario into a coherent, intent-appropriate, visually intentional and implementable UI across websites, consumer apps, creative tools and operational products.
 
@@ -54,5 +54,7 @@ V2.4 adds a mandatory UI Engineering Quality Gate. The agent creates an Engineer
 V2.6 adds a mandatory generated reference image gate for visual DESIGN, BUILD and visual changes in REVIEW. The agent uses the Image Generation capability to produce `V0`, then at least two targeted revisions `V1` and `V2`, recording prompts, changed decisions, review findings, rejected versions and approval. Only after the reference is approved can it complete the remaining spatial, layout, visual, engineering and pre-code validation steps; only then may BUILD write UI code. If image generation, inspection or approval is unavailable, the gate is BLOCKED and screenshots, HTML previews or text-only moodboards cannot substitute for it. After implementation, real screenshots and runtime behavior are compared with the approved reference.
 
 V2.7 adds a function-first and decision-deliberation gate. Before page, navigation, component or visual decisions, the agent builds a function inventory, typed relationship graph, canonical action ownership map, user-habit hypotheses and frontend information map. Before every step is marked DONE, it records evidence, meaningful candidates, representative-user simulations, downstream consequences, a falsifying counterexample, confidence and verification. A page cannot be justified by a feature count, and a one-line preference cannot close a decision.
+
+V2.8 adds the user's fixed personal color preferences. When no stronger brand or product-system constraint applies, the agent must start with the three exact schemes in `references/personal-color-preferences.md`, preserve every supplied hex value and record the selected scheme in the Visual Grammar Contract. A different palette requires a documented material conflict involving contrast, focus, status semantics, brand, platform or task comprehension.
 
 See SKILL.md for the operating instructions.

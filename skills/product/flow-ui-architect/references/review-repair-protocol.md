@@ -69,7 +69,7 @@ Repair lifecycle or container decisions before tuning spacing. A panel that must
 
 For each page, shared primitive and high-risk component, review the actual browser contract:
 
-- Geometry: spacing owner, box sizing, intrinsic sizing, Flex/Grid automatic minimums, visual footprint, baseline and content growth.
+- Geometry: spacing owner, box sizing, intrinsic sizing, Flex/Grid automatic minimums, underfill/collapse behavior (`align-self: start` vs hollow stretched boxes, empty conditional wrappers removed from parent `gap`), visual footprint, baseline and content growth.
 - Overflow: actual scroll owner, nested scrolling, scroll chaining, truncation/wrapping, sticky reference, anchor offsets and restoration.
 - Layering: clipping boundary, stacking contexts, semantic layer token, Portal/top-layer choice, collision flip/shift/size and overlay registration.
 - Hit testing: transparent overlays, pseudo-elements, `pointer-events`, pointer capture, touch-action, nested click ownership and visible-versus-actual target.

@@ -44,3 +44,12 @@ visual footprint ≈ border box + shadow/glow + outline + pseudo-elements + tran
 
 每个容器回答“内容增长后发生什么”，并选择一种策略：`visible-content`、`wrap`、`truncate-one-line`、`clamp-summary`、`scroll-inline`、`scroll-block`、`scroll-both` 或 `clip-decorative`。关键内容不应无说明地截断；装饰可以裁切，交互和焦点不能被裁掉。
 
+## 6. Underfill, collapse 与消除幽灵空白
+
+只管溢出不管欠填（underfill）会让界面出现大片无意义的死白或盒内空肚。每个容器还必须回答“内容很短、条目很少或可选字段为空时发生什么”：
+
+- **禁止盲目等高拉伸（`stretch` 空肚）**：左右并列的主表与详情检查器、正文与目录栏高度天然不等时，短侧容器使用 `align-self: start` 自然包裹内容（或独立滚动视口），不要让 3 行内容的边框卡片被 `align-items: stretch` 或写死的 `min-height` 拉出半屏空白。
+- **空节点彻底移出 Flex/Grid `gap` 计算**：父容器拥有 `gap` 时，若内部可选副标题、筛选摘要条、错误提示或徽章为空却仍渲染一个空的包装 `<div>`，父级会多算一次 `gap` 产生“幽灵双倍间距”。无跨行对齐要求的空可选块必须不渲染或 `display: none`。
+- **稀疏网格自适应收敛**：当卡片或指标项少于预设列数时（如 4 列网格只有 2 项），合并列轨或改用紧凑内联条带，不留右侧大片空白死区。
+- **操作紧邻内容末尾**：短表单或短确认流的主操作紧随最后一项输入，不用 `min-height: 100vh` + `justify-content: space-between` 把提交按钮推到远离视线的屏幕底边。
+

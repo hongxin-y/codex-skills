@@ -1,12 +1,12 @@
 # Multi-page design orchestration
 
-This is a mandatory pre-layout stage for multi-page products. It begins with a function and relationship model; page count and frontend structure are derived from function relationships and user habits.
+Use these records before detailed layout on a multi-page product. Derive the page count and frontend structure from function relationships and user habits. Follow the [multi-page design gates](../SKILL.md#mandatory-multi-page-design-gate) for review and handoff.
 
 ## Purpose
 
 Prevent a set of individually attractive but mutually inconsistent pages. Design the product as one task system before designing each screen in detail.
 
-## Stage A: Page inventory
+## Page inventory
 
 Before the page registry, create a function graph with function IDs, user outcomes, preconditions, states, canonical owners and typed edges (`requires`, `sequence`, `alternative`, `parallel`, `contextual-shortcut`, `shared-state`, `recovery`, `destructive-impact`). Run the [decision-deliberation-protocol](decision-deliberation-protocol.md) before grouping functions into pages. A page that exists only because a feature is listed is not justified.
 
@@ -30,7 +30,7 @@ Avoid inventing pages to fill a navigation pattern. Combine or separate surfaces
 
 For every page, record the function nodes it owns, the incoming/outgoing relationship edges, the user-habit assumptions that change ordering or persistence, and the evidence for the chosen page boundary.
 
-## Stage B: Page Element Blueprint — REQUIRED FOR EACH PAGE
+## Page Element Blueprint for each page
 
 Produce this design record BEFORE detailed visual layouts:
 
@@ -53,7 +53,7 @@ Produce this design record BEFORE detailed visual layouts:
 
 - Routes that enter, traverse or finish here.
 - Entry state, decision point, success state and exit/handoff.
-- Focal point: what the user should notice first, understand next and act on.
+- Focal point: what the user should notice or understand first, and which decisions are available when action is needed.
 - Main action(s) based on current task state; do not enforce a singular CTA.
 
 ### Operations and cost
@@ -107,7 +107,7 @@ Do not optimize to a universal click ceiling. A necessary confirmation can be ju
 - Record the page's Engineering Blueprint for major regions and shared primitives: layout/sizing, spacing owner, intrinsic growth, overflow/scroll owner, positioning/sticky reference, stacking/Portal/top-layer, overlay collision, focus/hit testing, long content/i18n/RTL, async placeholder/error slots, responsive viewport/safe area, asset metrics, motion risk and validation cases.
 - Identify which decisions are design-time contracts and which require browser runtime verification. A page blueprint or screenshot does not prove scroll, hit-testing, focus, layout stability or cross-platform behavior.
 
-## Stage C: Shared product contract
+## Shared product contract
 
 Before detailed screen styling, establish:
 
@@ -124,32 +124,32 @@ Before detailed screen styling, establish:
 
 The shared contract can evolve, but changes must trigger a cross-page review.
 
-## Stage D: Cross-page matrices
+### Cross-page matrices
 
-### Route coverage matrix
+#### Route coverage matrix
 
 Map each Red Route to its entry, participating pages, completion and recovery. Every important route must have a reachable path to completion.
 
-### Feature ownership matrix
+#### Feature ownership matrix
 
 For every significant feature, record its canonical owner and any contextual shortcuts elsewhere. Distinguish true duplication from intentional reuse.
 
 Example:
-- Approve order: canonical action in order processing detail.
-- Queue row: may expose a shortcut that invokes the same validated operation.
+- Order processing validates permission and current order state and applies the approval.
+- Order detail presents the evidence and decision. A queue row can invoke the same operation when the required evidence is available there, or open detail for review.
 - Analytics page: shows aggregated approval outcomes, not a second independent approval implementation.
 
-### State handoff matrix
+#### State handoff matrix
 
 For every page transition, record source, destination, state carried, return behavior and failure behavior.
 
-### Visual and component matrix
+#### Visual and component matrix
 
 Check shared headers, buttons, forms, filters, status labels, tables, feedback and navigation for consistent semantics and appearance. Also check typography roles, grid/alignment, density, radius, borders, surfaces, shadows, icons, imagery, motion and component variants against the Visual Grammar Contract.
 
-## Stage E: Detailed layout
+## Detailed layout
 
-Only after the per-page element blueprints and cross-page contract are coherent, choose layouts, component positions, hierarchy and styling for each page.
+Once the page blueprints, shared contract and applicable pre-layout steps in the [execution protocol](../SKILL.md#mandatory-execution-protocol) are complete, use those records to choose layouts, component positions, hierarchy and styling for each page.
 
 A page may be visually distinct when its job differs, but should still belong to the same product system.
 

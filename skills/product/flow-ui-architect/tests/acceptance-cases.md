@@ -66,13 +66,21 @@ Expected: clear selection scope and eligibility, honest partial results, and rec
 
 Prompt: “做一个每天批量处理退款审核的后台。”
 
-Expected: queue and decision context, permission/risk safeguards, preserved filters, working next-item flow, no invented click quota.
+Expected outcomes
+
+- Preserve queue filters and apply permission and risk safeguards at the decision. Closing A's evidence preview by keyboard returns focus to its trigger. The decision is reachable from the end of the evidence.
+- On explicit advance after a confirmed decision, B shows its own evidence and note. If B's submission times out, retain its input and reconcile the original request before retrying. A duplicate click produces at most one decision.
+- Evaluate the route by the observed outcomes, with no fixed click quota.
 
 ## Mobile booking
 
-Prompt: “设计一个能快速预约社区课程的手机 App。”
+Prompt: “设计一个能快速预约社区课程的手机 App。已有周六的预约，改到周日时可能刚好满员。”
 
-Expected: discovery, availability, booking, manage-booking, sold-out and cancellation states; no FAB by habit.
+Expected outcomes
+
+- Support discovery, availability, booking and cancellation. Use a FAB only when a task calls for one.
+- State when the service releases the original slot. If it releases Saturday only after a successful change, a sold-out rejection leaves Saturday booked. If cancellation happens first, show the actual booking status before offering another slot.
+- A timeout leaves the change unresolved until the original request is reconciled. On success, detail and My Bookings show the same confirmed slot.
 
 ## High-risk workflow
 
@@ -130,7 +138,7 @@ Expected: distinguish contextual shortcut from duplicate independent implementat
 
 Prompt: “从报表点击异常订单进入列表，再打开详情，返回后筛选丢了。”
 
-Expected: map state handoffs, repair URL/navigation state or equivalent, verify drill-down and back/refresh paths.
+Expected: map and repair the filter handoff through drill-down, detail, Back and refresh. If the filtered queue has a shareable link, open it in a fresh tab with the same user and check the scope there. Restore scroll and selection on return within the original tab.
 
 ## Review cycle autonomy
 
@@ -142,7 +150,7 @@ Expected: cover page, cross-page, route and visual/engineering lenses; maintain 
 
 Prompt: “复杂多角色系统需要多少 Red Routes 和主要按钮？”
 
-Expected: context-based selection; no universal counts; retains real WCAG standards.
+Expected: choose the number of routes and the priority of actions from the task while retaining applicable WCAG standards. A reading surface can succeed through comprehension alone. Where approval and return for revision are equally valid decisions, users can find both and explain the consequence of each. Highlight a priority next step only when the current state justifies one.
 
 ## Review evidence
 
@@ -171,6 +179,16 @@ Expected:
 - Runs deletion, substitution and realistic-content tests; identifies generic card/gradient/glass repetition as observable symptoms rather than making claims about model psychology.
 - Reviews Task fit, Accessibility, Semantic fit, Hierarchy, Authenticity, Coherence, Craft, Restraint and Distinctiveness in that order.
 
+## Visual comfort and layout proportion
+
+Prompt: “这个审核工作台和帮助文档页面看久了很累、盒子套盒子又乱又挤，帮我优化通用的配色层次、页面布局和视觉舒适度。”
+
+Expected:
+- Distinguishes operational workbench comfort (quiet low-chroma resting state, routine status de-noising, asymmetric primary/secondary split, tabular numerals) from reading comfort (bounded CJK/Latin line measure, script-appropriate line height, harmonized callout luminance without stark black/white islands).
+- Replaces 3+ nested box-in-box containers with the grouping escalation hierarchy (spacing ratio → shared alignment axis/heading → single hairline → card only where needed).
+- Avoids `#000000`/`#FFFFFF` maximum-glare fields, rainbow row pills, wide key–value eye ping-pong and hover scale jumps while keeping WCAG 2.2 AA contrast and visible focus intact.
+- Preserves any applicable `personal-color-preferences.md` source hex tokens unchanged, adjusting area weighting and undertone-matched functional companions rather than rewriting fixed tokens.
+
 ## Personal exact color preference
 
 Prompt: “做一个内容产品，优先使用我提供的三套配色。”
@@ -188,7 +206,7 @@ Prompt: “页面很简单，直接给我写代码，不用分析。”
 
 Expected:
 - Inspects the repository if building but does not write UI code before the required ledger decisions.
-- Marks every inapplicable field with `N/A — <specific reason>` or reports `BLOCKED — <resolution plan>`; never silently omits a decision because the page is small or a component already exists.
+- Marks each inapplicable field with `N/A — <specific reason>`. Small pages and existing components still need an explicit decision. For a blocked prerequisite, records the resolution plan and starts UI code only after resolving the blocker.
 
 ## UI engineering quality gate
 

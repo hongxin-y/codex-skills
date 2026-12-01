@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+:root {
+  --moonlight-grey-01: #e2e2e9;
+  --moonlight-blue-01: #bad3ef;
+  --moonlight-grey-02: #c5c3cc;
+  --moonlight-lavender-01: #aeb1c9;
+  --canvas: #f4f5f8;
+  --surface-1: #ffffff;
+  --ink-primary: #1b202c;
+  --ink-secondary: #434b5c;
+  --ink-muted: #525b6e;
+  --action-primary: #21436b;
+  --status-warn-bg: #fef3c7; --status-warn-ink: #853a0b;
+  --status-danger-bg: #fee2e2; --status-danger-ink: #991b1b;
+  --status-ok-dot: #15803d;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:"Inter","Microsoft YaHei",sans-serif; background:var(--canvas); color:var(--ink-primary); font-variant-numeric:tabular-nums; }
+.canvas-root { width:1440px; height:900px; display:grid; grid-template-columns:64px 1fr; background:var(--canvas); overflow:hidden; }
+.rail { background:var(--moonlight-grey-01); border-right:1px solid var(--moonlight-grey-02); display:flex; flex-direction:column; align-items:center; padding:18px 0; gap:16px; }
+.logo { width:36px; height:36px; border-radius:6px; background:var(--action-primary); color:#fff; display:grid; place-items:center; font-weight:800; font-size:15px; }
+.nav-item { width:40px; height:38px; border-radius:6px; display:grid; place-items:center; font-size:13px; font-weight:700; color:var(--ink-secondary); }
+.nav-item.active { background:var(--moonlight-blue-01); color:var(--ink-primary); }
+.main { display:flex; flex-direction:column; min-width:0; }
+.topbar { height:56px; padding:0 28px; background:var(--surface-1); border-bottom:1px solid var(--moonlight-grey-02); display:flex; align-items:center; justify-content:space-between; }
+.topbar-left { display:flex; align-items:center; gap:24px; }
+.topbar h1 { font-size:17px; font-weight:700; }
+.scope-tabs { display:flex; align-items:center; gap:6px; }
+.tab { padding:6px 12px; border-radius:5px; font-size:13px; color:var(--ink-secondary); font-weight:600; }
+.tab.active { background:var(--moonlight-blue-01); color:var(--ink-primary); }
+.tab span { margin-left:6px; font-weight:700; }
+.search { width:284px; height:34px; padding:0 12px; border:1px solid var(--moonlight-grey-02); border-radius:5px; display:flex; align-items:center; font-size:13px; color:var(--ink-muted); background:var(--canvas); }
+.workbench { flex:1; display:grid; grid-template-columns:64fr 36fr; min-height:0; }
+.queue-pane { background:var(--surface-1); border-right:1px solid var(--moonlight-grey-02); display:flex; flex-direction:column; justify-content:space-between; }
+.filter-strip { padding:10px 28px; background:var(--moonlight-grey-01); border-bottom:1px solid var(--moonlight-grey-02); display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--ink-secondary); }
+.chips { display:flex; align-items:center; gap:8px; }
+.chip { padding:3px 10px; border-radius:999px; background:var(--surface-1); border:1px solid var(--moonlight-lavender-01); font-weight:600; color:var(--ink-primary); font-size:12px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { text-align:left; padding:11px 16px; border-bottom:1px solid var(--moonlight-grey-02); color:var(--ink-muted); font-weight:600; font-size:12px; white-space:nowrap; }
+th.num, td.num { text-align:right; }
+th:first-child, td:first-child { padding-left:28px; }
+th:last-child, td:last-child { padding-right:24px; white-space:nowrap; }
+td { padding:13px 16px; border-bottom:1px solid #ececf2; color:var(--ink-primary); vertical-align:middle; }
+tr.selected td { background:rgba(186, 211, 239, 0.36); }
+tr.selected td:first-child { box-shadow:inset 3px 0 0 var(--action-primary); }
+.id-cell { font-weight:700; white-space:nowrap; }
+.sub-meta { display:block; font-size:12px; color:var(--ink-muted); margin-top:2px; font-weight:400; }
+.badge-warn { display:inline-block; padding:2px 8px; border-radius:4px; background:var(--status-warn-bg); color:var(--status-warn-ink); font-size:12px; font-weight:700; }
+.badge-danger { display:inline-block; padding:2px 8px; border-radius:4px; background:var(--status-danger-bg); color:var(--status-danger-ink); font-size:12px; font-weight:700; }
+.dot-state { display:inline-flex; align-items:center; gap:6px; color:var(--ink-secondary); font-size:12px; }
+.dot { width:7px; height:7px; border-radius:50%; background:var(--moonlight-lavender-01); }
+.dot.ok { background:var(--status-ok-dot); }
+.queue-footer { padding:12px 28px; background:var(--canvas); border-top:1px solid var(--moonlight-grey-02); display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--ink-secondary); }
+.pager { display:flex; gap:6px; align-items:center; }
+.pg-btn { padding:4px 10px; border:1px solid var(--moonlight-grey-02); border-radius:4px; background:var(--surface-1); color:var(--ink-primary); font-weight:600; font-size:12px; }
+.inspector { padding:22px 26px; background:var(--canvas); display:flex; flex-direction:column; gap:16px; align-self:start; }
+.ins-panel { background:var(--surface-1); border:1px solid var(--moonlight-grey-02); border-radius:6px; padding:22px 24px; display:flex; flex-direction:column; gap:16px; }
+.ins-head { display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:14px; border-bottom:1px solid #ececf2; }
+.ins-head h2 { font-size:17px; font-weight:700; }
+.ins-head p { font-size:12px; color:var(--ink-secondary); margin-top:4px; }
+.kv-grid { display:grid; grid-template-columns:96px 1fr; gap:10px 14px; font-size:13px; }
+.kv-grid dt { color:var(--ink-muted); }
+.kv-grid dd { color:var(--ink-primary); font-weight:500; }
+.evidence-box { background:var(--moonlight-grey-01); border-left:3px solid var(--action-primary); padding:12px 14px; font-size:13px; line-height:1.55; color:var(--ink-primary); }
+.evidence-box strong { display:block; margin-bottom:4px; font-size:12px; color:var(--action-primary); }
+.audit-list { border-top:1px solid #ececf2; padding-top:14px; display:flex; flex-direction:column; gap:8px; font-size:12px; color:var(--ink-secondary); }
+.audit-row { display:grid; grid-template-columns:48px 1fr; gap:12px; }
+.note-field label { display:block; font-size:12px; font-weight:600; color:var(--ink-secondary); margin-bottom:6px; }
+.note-input { width:100%; padding:10px 12px; border:1px solid var(--moonlight-grey-02); border-radius:5px; font-size:13px; color:var(--ink-primary); background:#fff; line-height:1.5; }
+.actions { display:flex; align-items:center; gap:10px; padding-top:4px; }
+.btn-pri { padding:9px 16px; border-radius:5px; background:var(--action-primary); color:#fff; font-size:13px; font-weight:700; border:0; }
+.btn-sec { padding:8px 14px; border-radius:5px; background:#fff; color:var(--ink-primary); font-size:13px; font-weight:600; border:1px solid var(--moonlight-grey-02); }
+.btn-ter { padding:8px 10px; background:transparent; color:var(--ink-secondary); font-size:13px; font-weight:600; border:0; margin-left:auto; }
+.next-hint { padding:12px 16px; border-radius:6px; background:var(--moonlight-grey-01); border:1px solid var(--moonlight-lavender-01); font-size:12px; color:var(--ink-secondary); display:flex; justify-content:space-between; }
+</style></head><body>
+<div class="canvas-root">
+  <aside class="rail">
+    <div class="logo">FO</div>
+    <div class="nav-item active">队列</div>
+    <div class="nav-item">订单</div>
+    <div class="nav-item">报表</div>
+    <div class="nav-item">设置</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1>异常订单工作台</h1>
+        <div class="scope-tabs">
+          <div class="tab active">待处理<span>48</span></div>
+          <div class="tab">SLA 预警<span>7</span></div>
+          <div class="tab">我负责<span>12</span></div>
+          <div class="tab">今日已结<span>86</span></div>
+        </div>
+      </div>
+      <div class="search">搜索订单号 / 客户 / 运单号 (Ctrl+K)</div>
+    </header>
+    <div class="workbench">
+      <section class="queue-pane">
+        <div>
+          <div class="filter-strip">
+            <div class="chips"><span class="chip">状态：待人工核验 ×</span><span class="chip">渠道：直营商城 ×</span><span>排序：按剩余 SLA 升序</span></div>
+            <span>当前筛选共 48 单</span>
+          </div>
+          <table>
+            <thead><tr><th>订单 / 客户</th><th>异常原因</th><th class="num">订单金额</th><th class="num">等待时长</th><th>当前状态</th></tr></thead>
+            <tbody>
+              <tr class="selected"><td class="id-cell">#SO-89420<span class="sub-meta">林伟 · 企业采购认证</span></td><td>付款后修改异地收货地址</td><td class="num">¥12,480.00</td><td class="num">01h 42m</td><td><span class="badge-danger">▲ 距超时 18m</span></td></tr>
+              <tr><td class="id-cell">#SO-89418<span class="sub-meta">陈宇 · 连续复购会员</span></td><td>专票抬头与付款账户不一致</td><td class="num">¥3,260.00</td><td class="num">02h 15m</td><td><span class="badge-warn">▲ 距超时 45m</span></td></tr>
+              <tr><td class="id-cell">#SO-89415<span class="sub-meta">赵敏 · 个人买家</span></td><td>拆单缺货申请改发同价款</td><td class="num">¥648.00</td><td class="num">03h 04m</td><td><span class="dot-state"><i class="dot"></i>待核验</span></td></tr>
+              <tr><td class="id-cell">#SO-89411<span class="sub-meta">周航 · 渠道分销</span></td><td>大额拆单频次触发风控复核</td><td class="num">¥28,900.00</td><td class="num">03h 28m</td><td><span class="dot-state"><i class="dot"></i>待核验</span></td></tr>
+              <tr><td class="id-cell">#SO-89407<span class="sub-meta">孙悦 · 个人买家</span></td><td>优惠券叠加保价退差申请</td><td class="num">¥1,120.00</td><td class="num">04h 10m</td><td><span class="dot-state"><i class="dot"></i>待核验</span></td></tr>
+              <tr><td class="id-cell">#SO-89402<span class="sub-meta">吴桐 · 工作室账户</span></td><td>跨境清关证件号补传核对</td><td class="num">¥4,590.00</td><td class="num">04h 52m</td><td><span class="dot-state"><i class="dot"></i>待核验</span></td></tr>
+              <tr><td class="id-cell">#SO-89398<span class="sub-meta">郑凯 · 个人买家</span></td><td>顺丰转寄运费归属确认</td><td class="num">¥389.00</td><td class="num">05h 19m</td><td><span class="dot-state"><i class="dot ok"></i>资料已齐</span></td></tr>
+              <tr><td class="id-cell">#SO-89395<span class="sub-meta">许诺 · 企业采购认证</span></td><td>合同附件盖章页补签核验</td><td class="num">¥19,600.00</td><td class="num">05h 44m</td><td><span class="dot-state"><i class="dot ok"></i>资料已齐</span></td></tr>
+              <tr><td class="id-cell">#SO-89390<span class="sub-meta">何欣 · 个人买家</span></td><td>赠品漏发补寄仓库指派</td><td class="num">¥820.00</td><td class="num">06h 05m</td><td><span class="dot-state"><i class="dot"></i>待核验</span></td></tr>
+              <tr><td class="id-cell">#SO-89386<span class="sub-meta">宋哲 · 企业采购认证</span></td><td>批次效期指定仓调拨确认</td><td class="num">¥7,450.00</td><td class="num">06h 22m</td><td><span class="dot-state"><i class="dot ok"></i>资料已齐</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="queue-footer">
+          <span>当前勾选 1 单 · 支持同原因批量转交或导出明细</span>
+          <div class="pager"><span>第 1 / 5 页</span><span class="pg-btn">上一页</span><span class="pg-btn">下一页</span></div>
+        </div>
+      </section>
+      <aside class="inspector">
+        <div class="ins-panel">
+          <div class="ins-head">
+            <div><h2>#SO-89420 · 地址变更风控核验</h2><p>当前责任人：王楠 · 权限：可批准 ≤ ¥50,000 地址变更</p></div>
+            <span class="badge-danger">剩余 18m</span>
+          </div>
+          <dl class="kv-grid">
+            <dt>下单账户</dt><dd>林伟（实名一致 · 近 12 月 9 笔无拒付）</dd>
+            <dt>实付金额</dt><dd>¥12,480.00（企业网银已到账）</dd>
+            <dt>原收货地</dt><dd>上海市静安区南京西路 1266 号 18F</dd>
+            <dt>申请改派</dt><dd>苏州市工业园区诚品商务中心 B 座 902</dd>
+          </dl>
+          <div class="evidence-box">
+            <strong>核验依据（系统已自动比对 2/2 项）</strong>
+            客户通过绑定企业邮箱提交盖章改派函，收件人手机与历史签收人一致；未命中异常设备指纹。
+          </div>
+          <div class="audit-list">
+            <div class="audit-row"><span>14:08</span><span>系统拦截：跨城改派且金额 &gt; ¥10,000，进入人工队列</span></div>
+            <div class="audit-row"><span>14:26</span><span>客户上传《企业收货地址变更确认函.pdf》并通过哈希校验</span></div>
+          </div>
+          <div class="note-field">
+            <label>处理备注（随审批写入审计日志，草稿已自动保存）</label>
+            <div class="note-input">已核对企业邮箱改派函与历史签收手机一致，准予改派苏州仓直发。</div>
+          </div>
+          <div class="actions">
+            <button class="btn-pri">批准并处理下一单</button>
+            <button class="btn-sec">转交风控主管</button>
+            <button class="btn-ter">暂缓等待</button>
+          </div>
+        </div>
+        <div class="next-hint"><span>下一待审：#SO-89418（专票抬头核验 · 剩 45m）</span><span>快捷键 J / K 切换行</span></div>
+      </aside>
+    </div>
+  </div>
+</div></body></html>

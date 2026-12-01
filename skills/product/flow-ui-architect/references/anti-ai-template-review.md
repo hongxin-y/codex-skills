@@ -16,7 +16,13 @@ Do not present subjective taste as an accessibility or usability fact.
 | Symptom | Likely cause | Repair |
 | --- | --- | --- |
 | White background, purple-blue gradient and glass cards | No art direction; generic tech prior | Compare directions and give every effect a role |
-| Every piece of content is a card | No content relationship model | Use list/table/sections for homogeneous content; reserve cards for real grouping or entry points |
+| Every piece of content is a card | No content relationship model | Use proximity, alignment, hairlines or lists/tables for homogeneous content; reserve cards for real grouping or entry points |
+| Nested box-in-box containers (3+ bordered/tinted wrappers) | Local styling added component by component | Flatten inner wrappers into section headings + spacing ratios so usable width and visual calm recover |
+| Mechanical 50/50 split or equal 3/4-column grid for unequal roles | Template grid chosen before task roles | Give the primary Task Area clear spatial dominance (~60%–75%) and subordinate secondary rails/inspectors |
+| Full-bleed ultra-wide prose or stretched key–value pairs | Desktop viewport left unconstrained | Cap reading/form measure and keep labels proximate to values instead of pushing them to opposite screen edges |
+| Every table row screams with solid rainbow badges and filled buttons | No resting-state noise budget | Use quiet neutral row grounds, dot/tonal routine states, high emphasis only on exceptions and one primary action per active scope |
+| Stark `#000`/`#FFF` glare or neon-on-pure-black dark mode | Uncalibrated luminance ladder | Use soft neutral grounds with deep charcoal ink in light mode, and stepped charcoal surfaces with off-white ink and desaturated accents in dark mode |
+| Hover scale-jumping data cards or persistent pulsing indicators | Motion used as superficial liveliness | Replace scale jumps with subtle surface/border shifts; keep resting workspaces still |
 | Every element has a large radius | No shape grammar | Define a radius family and semantic exceptions |
 | All metadata is a pill | Containers replace hierarchy | Use text and alignment; reserve pills for bounded status, tags and filters |
 | Every homepage has a centered hero | Marketing template prior | Choose composition from content, brand and conversion intent |
@@ -24,7 +30,7 @@ Do not present subjective taste as an accessibility or usability fact.
 | Every card has icon, title and description | Component template drives content | Build content inventory first |
 | Charts are decorative | No analytical question | State the question each chart answers or remove it |
 | Pages look unrelated | No cross-page art contract | Share type, grid, surface, shape, icon and motion grammar |
-| All spacing is loose | Premium equated with whitespace | Match density to frequency and scanning |
+| All spacing is loose or cards have hollow empty bellies | Premium equated with whitespace, or fixed heights / `stretch` applied blindly | Match density to frequency; shrink-wrap short containers (`align-self: start`), collapse empty optional slots and compact stacked top bars |
 | Type weights and sizes drift | No type roles | Define semantic type roles and numeric treatment |
 | Dark mode glows and neon accents | Cliché dark aesthetic | Rebuild through luminance hierarchy and semantic tokens |
 | Placeholder data controls layout | Styling on ideal content | Stress test realistic long, short, error and empty content |

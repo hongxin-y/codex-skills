@@ -1,6 +1,7 @@
 # Generated files
 *.xlsx
 *.png
+!skills/product/flow-ui-architect/examples/rendered-samples/*.png
 *.ndjson
 work/
 

@@ -20,30 +20,31 @@ A high-frequency operations team reviews exceptions, compares orders and approve
 
 ### A — Swiss Operational
 
-Grid-led, left-aligned, border-led surfaces, restrained radius, low-chroma neutral plus one accent, compact tables and no decorative gradient.
+Grid-led, shared left alignment axes, horizontal-hairline table rows, restrained `4–6px` control/panel radius, soft low-glare neutral surface ladder plus one restrained action accent, and zero decorative gradients or nested sub-cards.
 
 ### B — Humanist Enterprise
 
-Same operational density, warmer neutral, softer type and moderate radius; imagery appears only in onboarding or educational empty states.
+Warm low-chroma paper/stone ground, humanist sans, rounded `12–16px` card containers around queue groups and inspector blocks, looser padding, and educational illustrations in empty states.
 
 ### C — Fluent Productivity
 
-Layered neutral surfaces, stronger desktop shell and familiar productivity hierarchy; less visually distinctive.
+Layered neutral acrylic/tinted surfaces, stronger desktop shell framing and familiar office-suite toolbar density; less product-specific character.
 
 ## Selection
 
-Choose A because the queue is comparison-heavy and users need low visual fatigue. Borrow Carbon-like table and state discipline from the system foundation, but keep the visual language Swiss. Reject B because warmth is useful for onboarding but would weaken the queue's scan rhythm. Reject C because the repository can reuse Fluent-like mechanics without making the brand visually dependent on them.
+Choose A because multi-hour comparison sessions depend on crisp column alignment, quiet resting chrome and high vertical scan density. Borrow Carbon-like table and state discipline from the system foundation, while keeping the visual language Swiss. Reject B—not because a warm neutral undertone is harmful (a subtle warm or cool off-white ground actually reduces `#FFFFFF` glare), but because B's puffy rounded card wrappers and looser padding reduce visible queue rows and fragment shared alignment edges. Reject C because translucent/layered office chrome adds container weight without clarifying order evidence, and the repository can reuse Fluent-like interaction mechanics without adopting its shell styling.
 
 ## Visual Grammar Contract
 
-- Type: neutral grotesk UI roles with tabular numerics.
-- Grid: fixed navigation plus fluid content; strong left alignment.
-- Density: compact queue, standard detail panel.
-- Color: low-chroma neutral, restrained action accent, independent success/warning/danger.
-- Shape: restrained radius; capsules only for bounded filters and tags.
-- Surface: flat and border-led; elevation only for overlays.
-- Icons: one family with consistent optical weight.
-- Motion: fast and functional for selection, save and panel continuity.
+- Type: neutral grotesk UI roles (`3–4` disciplined size steps) with right-aligned `tabular-nums` for amounts, counts and SLA ages.
+- Grid & layout: compact rail/sidebar + **asymmetric `~65% / 35%` queue-to-inspector split** (avoiding a cramped `50/50` split); proximate two-column label–value pairs inside the inspector rather than edge-to-edge stretched rows.
+- Density: compact hairline queue rows, comfortable reading rhythm inside evidence notes.
+- Color: start candidate comparison with exact [personal-color-preferences](../references/personal-color-preferences.md) tokens because no product-owned brand palette exists (for example, preserving Scheme A `#e2e2e9` / `#bad3ef` / `#c5c3cc` / `#aeb1c9` or Scheme C `#fefeff` / `#f1e5dc` / `#d1eaf8` / `#bbe2f7` verbatim for soft low-glare shell, subtle inspector grouping and active-row selection wash, paired with deep charcoal/slate ink, crisp `1px` border and independent `success`/`warning`/`danger` companions). Render routine row states with dot + neutral text and reserve soft tonal fills for exceptions.
+- Shape: restrained `4–6px` control/panel radius; capsules only for compact filter chips or count counters.
+- Surface: flat de-boxed sections with single horizontal hairlines; no 4-sided cell cages, heavy zebra stripes or card-in-card nesting; elevation reserved strictly for overlays.
+- Component emphasis: one filled primary decision button in the active inspector (`Approve`), outlined secondary (`Transfer`/`Escalate`) and quiet ghost/text tertiary (`Hold`).
+- Icons: one crisp stroke family optically centered to CJK/cap-height text.
+- Motion: short directional transitions for panel and row updates, zero hover scale-jumping, with `prefers-reduced-motion` fallback.
 
 ## Stress cases
 

@@ -1,5 +1,11 @@
 # UI/UX validation checklist
 
+## Observable product acceptance
+
+Select the affected checks in [observable-ui-acceptance](observable-ui-acceptance.md). Record the route, role, object and test state, the operation performed, and the observed result. For a multi-step or repeated route, include the transition and continuity checks, with the viewport and input method where they affect the result.
+
+Mark an applicable check verified only when the stated result was observed at the claimed level. A design walkthrough can establish the intended placement or path. Runtime behavior needs an appropriate runtime check. Use the actual outcome for unsuccessful checks and a specific reason for inapplicable or unverified checks.
+
 ## Execution compliance
 
 - [ ] The step ledger is present and covers every applicable step.
@@ -14,7 +20,7 @@
 - [ ] BUILD did not start UI code before the reference image gate, pre-code design validation and UI Engineering Blueprint were complete.
 - [ ] BUILD did not begin before the task model, route model, blueprint, Art Direction Contract, spatial orchestration record, UI Engineering Blueprint and interaction contract were recorded.
 - [ ] BUILD did not begin before the function and relationship model, frontend map and pre-code deliberation records were complete.
-- [ ] BUILD did not write UI code until every pre-build decision step was DONE or explicitly N/A/BLOCKED with a resolution plan.
+- [ ] Before writing UI code, BUILD completed each applicable pre-code step and recorded a specific reason for each N/A. Any BLOCKED step that the build depends on must be resolved first.
 - [ ] REVIEW includes observed evidence, repairs and rerun checks when repairs were requested.
 
 ## Product and task
@@ -23,7 +29,7 @@
 - Can an unfamiliar target user understand the surface's purpose, current scope, available actions and relevant consequences?
 - Is each Red Route grounded in a real user job?
 - Is the selected layout appropriate to the task?
-- Are current object, state and next action clear?
+- Can users identify the current subject or object? When action is needed, can they find the available choices, understand their consequences and recognize a priority next step if one exists?
 - Are important exceptions and permissions represented?
 - Are new features and entry points justified by user needs rather than the availability of a component?
 - Are collaboration, editing, long-running, bulk and consequential-action checks applied only when those scenarios exist?
@@ -68,7 +74,7 @@
 
 ## UI engineering quality
 
-- [ ] Every major region and shared primitive has a layout/sizing contract, spacing owner and content-growth rule.
+- [ ] Every major region and shared primitive has a layout/sizing contract, spacing owner, content-growth rule and underfill/collapse rule (no hollow stretched cards, ghost gaps from empty conditional wrappers, or stacked top-chrome pushing the primary task below the fold).
 - [ ] Flex/Grid automatic minimum sizing was checked; `min-width:0`, `min-height:0` and `minmax(0,1fr)` are used only when justified by the content contract.
 - [ ] Every container has an explicit overflow policy and scroll owner; nested scrolling, scroll chaining, sticky reference, anchor offsets and restoration were checked.
 - [ ] Every overlay has a clipping/stacking/Portal or top-layer decision, collision boundary, flip/shift/size strategy, Escape/outside-press owner, scroll strategy and focus return.
@@ -97,7 +103,9 @@
 - Are statuses distinguishable without color alone?
 - Are semantic controls, accessible names and visible focus present?
 - Is keyboard navigation functional?
-- Are applicable WCAG contrast requirements met?
+- Are applicable WCAG contrast requirements met without relying on harsh `#000000`/`#FFFFFF` full-screen glare or halation-heavy dark mode?
+- Is resting-state visual noise controlled (routine row statuses subdued, primary action emphasis scarce, nested box-in-box containers flattened where spacing and alignment suffice)?
+- Do layout proportions avoid mechanical equal splits for unequal roles, cap wide-viewport prose/form measure, keep key–value pairs proximate and maintain peripheral motion calm?
 - Does mobile transform the workflow appropriately?
 - [ ] Does the visual decision survive realistic content without generic card/gradient/glass repetition?
 - [ ] Were deletion, substitution and realistic-content anti-AI tests recorded with repairs?

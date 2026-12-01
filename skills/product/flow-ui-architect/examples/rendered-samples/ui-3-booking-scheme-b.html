@@ -1,0 +1,144 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+:root {
+  --vainny-pink-01: #F5AFBB;
+  --vainny-pink-02: #F3D7DA;
+  --vainny-cream-01: #F9EDEB;
+  --vainny-blue-01: #88B9E6;
+  --vainny-blue-02: #D0E1F1;
+  --vainny-mint-01: #E1EBEB;
+  --surface-white: #FFFFFF;
+  --ink-primary: #231F24;
+  --ink-secondary: #4E4650;
+  --ink-muted: #625864;
+  --cta-deep: #1B4973;
+  --line: #E6D5D3;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:"Microsoft YaHei","Inter",sans-serif; background:var(--vainny-cream-01); color:var(--ink-primary); font-variant-numeric:tabular-nums; }
+.canvas-root { width:1440px; height:900px; display:flex; flex-direction:column; background:var(--vainny-cream-01); overflow:hidden; }
+.header { height:64px; padding:0 44px; background:var(--surface-white); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; }
+.brand { display:flex; align-items:center; gap:12px; font-size:18px; font-weight:800; }
+.brand-dot { width:26px; height:26px; border-radius:7px; background:var(--vainny-pink-01); display:inline-block; }
+.nav-tabs { height:100%; display:flex; align-items:center; gap:30px; font-size:13.5px; font-weight:700; color:var(--ink-secondary); }
+.nav-tabs span { height:100%; display:inline-flex; align-items:center; border-bottom:3px solid transparent; }
+.nav-tabs .active { color:var(--ink-primary); border-bottom-color:var(--cta-deep); }
+.member { font-size:12px; padding:6px 14px; border-radius:999px; background:var(--vainny-mint-01); color:var(--ink-primary); font-weight:700; }
+.body-grid { flex:1; display:grid; grid-template-columns:67fr 33fr; gap:28px; padding:24px 44px; overflow:hidden; }
+.schedule-col { display:flex; flex-direction:column; gap:16px; }
+.controls-bar { background:var(--surface-white); border:1px solid var(--line); border-radius:12px; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; }
+.date-strip { display:flex; align-items:center; gap:8px; }
+.day-btn { padding:8px 15px; border-radius:8px; font-size:13.5px; color:var(--ink-secondary); font-weight:600; background:var(--vainny-cream-01); border:1px solid transparent; }
+.day-btn.active { background:var(--vainny-blue-02); color:var(--ink-primary); font-weight:800; border-color:var(--vainny-blue-01); }
+.filter-group { display:flex; gap:8px; font-size:13.5px; }
+.filter-pill { padding:7px 13px; border-radius:999px; border:1px solid var(--line); background:var(--surface-white); color:var(--ink-secondary); font-weight:600; }
+.course-list { background:var(--surface-white); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.course-row { display:grid; grid-template-columns:104px 1fr 156px 128px; align-items:center; padding:17px 24px; border-bottom:1px solid var(--line); gap:18px; }
+.course-row:last-child { border-bottom:0; }
+.course-row.selected { background:rgba(208, 225, 241, 0.42); box-shadow:inset 4px 0 0 var(--cta-deep); }
+.time-col strong { display:block; font-size:18px; font-weight:800; }
+.time-col span { font-size:12px; color:var(--ink-muted); }
+.info-col h3 { font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px; }
+.cat-tag { font-size:12px; padding:2px 8px; border-radius:999px; background:var(--vainny-mint-01); color:var(--ink-primary); font-weight:700; }
+.cat-tag.pink { background:var(--vainny-pink-02); }
+.info-col p { font-size:13.5px; color:var(--ink-secondary); margin-top:4px; }
+.studio-col { font-size:13.5px; color:var(--ink-secondary); }
+.slot-col { text-align:right; font-size:13.5px; font-weight:700; white-space:nowrap; }
+.slot-tight { display:inline-block; padding:4px 10px; border-radius:6px; background:var(--vainny-pink-02); color:#6E1D2E; font-size:12px; }
+.slot-open { color:var(--ink-secondary); font-weight:600; }
+.slot-full { color:var(--ink-muted); font-weight:600; }
+.list-foot { padding:12px 20px; background:var(--surface-white); border:1px solid var(--line); border-radius:10px; display:flex; justify-content:space-between; font-size:12px; color:var(--ink-secondary); }
+.summary-col { align-self:start; display:flex; flex-direction:column; gap:16px; }
+.booking-card { background:var(--surface-white); border:1px solid var(--line); border-radius:12px; padding:22px 24px; display:flex; flex-direction:column; gap:15px; }
+.bc-label { font-size:12px; font-weight:700; color:var(--cta-deep); }
+.booking-card h2 { font-size:20px; font-weight:800; }
+.change-compare { display:flex; flex-direction:column; gap:10px; }
+.slot-box { padding:12px 14px; border-radius:8px; border:1px solid var(--line); background:var(--vainny-cream-01); font-size:13.5px; }
+.slot-box.target { background:var(--vainny-blue-02); border-color:var(--vainny-blue-01); }
+.slot-box small { display:block; font-size:12px; color:var(--ink-secondary); margin-bottom:3px; font-weight:700; }
+.policy-box { padding:12px 14px; border-radius:8px; background:var(--vainny-mint-01); font-size:13.5px; line-height:1.55; color:var(--ink-primary); }
+.cta-btn { width:100%; padding:12px; border-radius:8px; border:0; background:var(--cta-deep); color:#fff; font-size:13.5px; font-weight:700; }
+.sec-btn { width:100%; padding:10px; border-radius:8px; border:1px solid var(--line); background:var(--surface-white); color:var(--ink-secondary); font-size:13.5px; font-weight:600; }
+.studio-card { background:var(--surface-white); border:1px solid var(--line); border-radius:12px; padding:18px 22px; font-size:13.5px; line-height:1.58; color:var(--ink-secondary); }
+.studio-card strong { display:block; font-size:16px; color:var(--ink-primary); margin-bottom:6px; }
+</style></head><body>
+<div class="canvas-root">
+  <header class="header">
+    <div class="brand"><span class="brand-dot"></span>Vainny Movement · 课程预约与改期</div>
+    <nav class="nav-tabs"><span class="active">发现课程</span><span>我的预约 (1)</span><span>场馆与教练</span></nav>
+    <span class="member">周卡有效 · 本周剩余 2 次课时</span>
+  </header>
+  <div class="body-grid">
+    <section class="schedule-col">
+      <div class="controls-bar">
+        <div class="date-strip">
+          <div class="day-btn">今天 11/30</div>
+          <div class="day-btn">周六 12/05（已约）</div>
+          <div class="day-btn active">周日 12/06 · 拟改期</div>
+          <div class="day-btn">周一 12/07</div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-pill">静安馆 · 徐汇馆 ▾</span>
+          <span class="filter-pill">全部难度 ▾</span>
+        </div>
+      </div>
+      <div class="course-list">
+        <div class="course-row selected">
+          <div class="time-col"><strong>11:00</strong><span>60 min</span></div>
+          <div class="info-col"><h3>流瑜伽 · 呼吸与肩背展开 <span class="cat-tag">身心舒展</span></h3><p>林舒教练 · 初中级 · 提供防滑垫与辅具</p></div>
+          <div class="studio-col">静安馆 · A2 阳光厅</div>
+          <div class="slot-col"><span class="slot-tight">仅剩 1 位 · 已选</span></div>
+        </div>
+        <div class="course-row">
+          <div class="time-col"><strong>13:30</strong><span>50 min</span></div>
+          <div class="info-col"><h3>核心控制普拉提垫上训练 <span class="cat-tag pink">核心塑形</span></h3><p>周予教练 · 中级 · 小班 8 人制</p></div>
+          <div class="studio-col">静安馆 · B1 教室</div>
+          <div class="slot-col"><span class="slot-open">余 5 位 ›</span></div>
+        </div>
+        <div class="course-row">
+          <div class="time-col"><strong>15:00</strong><span>60 min</span></div>
+          <div class="info-col"><h3>芭蕾把杆体态精雕 <span class="cat-tag pink">体态塑形</span></h3><p>陈茉教练 · 初级友好 · 软底鞋可借</p></div>
+          <div class="studio-col">徐汇馆 · C1 镜面厅</div>
+          <div class="slot-col"><span class="slot-open">余 4 位 ›</span></div>
+        </div>
+        <div class="course-row">
+          <div class="time-col"><strong>16:30</strong><span>55 min</span></div>
+          <div class="info-col"><h3>器械核心床 Reformer 进阶 <span class="cat-tag">器械小班</span></h3><p>宋然教练 · 需完成 2 节基础课</p></div>
+          <div class="studio-col">静安馆 · 器械专厅</div>
+          <div class="slot-col"><span class="slot-full">已满（可候补）</span></div>
+        </div>
+        <div class="course-row">
+          <div class="time-col"><strong>19:00</strong><span>60 min</span></div>
+          <div class="info-col"><h3>晚间阴瑜伽与筋膜放松 <span class="cat-tag">身心舒展</span></h3><p>林舒教练 · 全级别 · 助眠低强度</p></div>
+          <div class="studio-col">静安馆 · A2 阳光厅</div>
+          <div class="slot-col"><span class="slot-open">余 7 位 ›</span></div>
+        </div>
+        <div class="course-row">
+          <div class="time-col"><strong>20:15</strong><span>45 min</span></div>
+          <div class="info-col"><h3>晚安呼吸冥想与肩颈舒缓 <span class="cat-tag">身心舒展</span></h3><p>许宁教练 · 全级别 · 零基础可入</p></div>
+          <div class="studio-col">徐汇馆 · 冥想室</div>
+          <div class="slot-col"><span class="slot-open">余 6 位 ›</span></div>
+        </div>
+      </div>
+      <div class="list-foot"><span>已按所选场馆展示周日全部 6 节团课</span><span>满员课程支持候补顺延提醒</span></div>
+    </section>
+    <aside class="summary-col">
+      <div class="booking-card">
+        <span class="bc-label">改期确认 · 锁定新名额前保留原预约</span>
+        <h2>周日 11:00 · 流瑜伽</h2>
+        <div class="change-compare">
+          <div class="slot-box"><small>当前已确认预约（改期成功后自动释放）</small>周六 12/05 10:00 · 流瑜伽（静安馆）</div>
+          <div class="slot-box target"><small>拟改期目标时段（当前仅剩最后 1 位）</small>周日 12/06 11:00 · 流瑜伽（静安馆 A2）</div>
+        </div>
+        <div class="policy-box">
+          <strong>改期保障：</strong>开课前 6 小时以上免费改期且不额外扣次；若提交瞬间周日名额已满，您的周六 10:00 原预约将继续保留，不会两头落空。
+        </div>
+        <button class="cta-btn">确认改期至周日 11:00</button>
+        <button class="sec-btn">保留周六原预约，暂不修改</button>
+      </div>
+      <div class="studio-card">
+        <strong>静安馆 · 到店与签到提示</strong>
+        地铁 2/7 号线静安寺站 4 号口步行 4 分钟；开课前 15 分钟扫码自动分配储物柜，首次到店提供消毒瑜伽铺巾。
+      </div>
+    </aside>
+  </div>
+</div></body></html>

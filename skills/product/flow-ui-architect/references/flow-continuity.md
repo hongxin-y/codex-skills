@@ -39,6 +39,14 @@ For every page transition define:
 
 If a route requires repeated context rebuilding, reconsider the page boundary.
 
+## Sequential and repeated work
+
+Keep the object label, step indicator and action area predictable across related screens. The body can change with the task. Keep equivalent actions in a familiar position and order, with text that identifies whether they save, continue, hand off or publish. Put prerequisites near the affected action and verify reachability with the supported viewport and input modes.
+
+At each transition, define what the user should notice first, what they need to decide, and where the next action and keyboard focus land. An explicit advance can move attention to the new step or item. Background updates preserve the active field and reading position. Carry forward relevant queue and display context. Load the new item's evidence and item-specific choices for that item.
+
+Compare adjacent steps and walk a representative repeated sequence with realistic content. Where the route supports it, include preview and return, save failure, re-entry and role handoff. Use Section VII of [observable-ui-acceptance](observable-ui-acceptance.md) to check the transition, action placement, attention and recovery with evidence.
+
 ## Cohesive workspace
 
 Prefer list + detail + action for repeated object processing. Use a dedicated page for deep editing, concentration or shareable context. Combining unrelated tasks into one giant page is not continuity.

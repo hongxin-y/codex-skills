@@ -13,11 +13,13 @@ ui_engineering_blueprint:
     min_block_size:
     intrinsic_size_behavior:
     content_growth_policy:
+    underfill_and_collapse_policy: shrink-wrap | align-start | collapse-when-empty | dynamic-grid-tracks | balanced-band
   spacing:
     spacing_owner:
     internal_spacing_tokens:
     sibling_spacing_source:
     edge_merging_policy:
+    empty_slot_reclaim_policy: omit-dom-node | display-none | intentional-fixed-column
   overflow:
     overflow_policy: visible-content | wrap | truncate-one-line | clamp-summary | scroll-inline | scroll-block | scroll-both | clip-decorative
     scroll_container_role:

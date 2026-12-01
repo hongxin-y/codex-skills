@@ -45,6 +45,7 @@ Use the relevant source for each claim. Platform conventions are not universal m
 - A fixed number of Review/Repair cycles.
 - A single “space utilization” or density score that claims to summarize all layout quality.
 - Treating V0–V4, lifecycle formulas or occlusion budgets as universal measurements; they are decision scaffolds and must be adapted to the task.
+- Treating ergonomic calibration ranges (such as prose line-measure guides around 55–75 Latin / 28–42 CJK characters, 80%+ quiet surface area or ~60%–75% primary task width) as rigid pixel/character quotas; adjust them to font metrics, viewport, script mix and task evidence.
 - Inferring a user's psychology as certainty. Use observed task frequency, criticality, context dependency, recovery cost and content evidence; label psychological predictions as hypotheses.
 - Treating `z-index` tokens, Overlay Collision Budget, spacing ownership, Engineering Blueprint fields or browser matrices as Web standards; these are project governance models built on browser mechanisms.
 - Treating a screenshot, component render or automated axe result as proof of runtime correctness; scroll, hit testing, focus, real mobile keyboard and cross-browser behavior still need appropriate checks.

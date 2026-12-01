@@ -18,6 +18,7 @@
 | 看得到点不到 | `elementFromPoint`、透明层、pointer-events | 修 hit target、pointer policy、伪元素 | 鼠标、触摸、键盘 |
 | 动画后仍挡点击或卡半态 | visibility/unmount、取消状态机 | 同步 pointer/focus 与动画 | rapid toggle、reduced motion |
 | 手机输入被键盘盖 | VisualViewport、dvh、safe area | keyboard-aware footer/sheet、真机 fallback | iOS/Android、旋转 |
+| 局部大片死白 / 盒内空肚 / 幽灵间距 | 固定 `height`/`min-height`、Flex/Grid 默认 `stretch`、空包装 `div` 触发父级 `gap`、多层顶栏叠加 padding | 短侧改 `align-self:start` 自然包裹、空条件块不渲染或 `display:none`、合并顶栏壳层、少条目网格收敛列数 | 短文案、空可选字段、宽屏 `1440px+` |
 
 ## 运行时审计样本
 

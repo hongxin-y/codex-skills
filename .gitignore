@@ -4,6 +4,7 @@
 !skills/product/flow-ui-architect/examples/rendered-samples/*.png
 *.ndjson
 work/
+dist/
 
 # OS/editor files
 .DS_Store

@@ -9,7 +9,7 @@
 | Travel · 旅行 | [attraction-itinerary-excel](skills/travel/attraction-itinerary-excel/SKILL.md) | 从行程截图或文档提取地点，核验票务、开放时间和预约方式，生成包含人民币估算和来源链接的 Excel。 |
 | Travel · 旅行 | [map-itinerary-visualizer](skills/travel/map-itinerary-visualizer/SKILL.md) | 定位行程地点，按日期规划访问顺序，生成带编号、路线箭头和图例的地图图片。 |
 | System · 系统 | [disk-space-diagnosis](skills/system/disk-space-diagnosis/SKILL.md) | 只读分析 Windows 磁盘占用，解释大项用途、清理风险和可行的优化路径，不默认执行清理。 |
-| Writing · 写作 | [document-refinement](skills/writing/document-refinement/SKILL.md) | 润色中英文邮件、报告和方案，保留原意与修改边界，减少空话和写作过程旁白，逐步补全缺失内容。 |
+| Writing · 写作 | [document-refinement](skills/writing/document-refinement/SKILL.md) | 润色中英文邮件、报告和方案，保留原意与修改边界，减少空话、无效小字和写作过程旁白，把整份文档或多文档体系的重复内容改为链接，逐步补全缺失内容。 |
 | Writing · 写作 | [resume-refinement](skills/writing/resume-refinement/SKILL.md) | 区分通用与技术类简历标准，润色和重构中英文简历，保留事实边界，完成 HTML/PDF 版式与交付验收。 |
 | Product · 产品 | [flow-ui-architect](skills/product/flow-ui-architect/SKILL.md) | 根据业务场景设计、审查和实现连贯的 task-first UI；多页面任务先建立页面蓝图与跨页契约。 |
 
@@ -94,7 +94,7 @@ $disk-space-diagnosis 仔细检查 C 盘，列出所有主要占用项。对每�
 - **行程 Excel**：需要联网查询；当前指引还要求表格技能和 `@oai/artifact-tool`，用于生成和检查工作簿。票价、汇率和开放时间应按出行日期核验，估算值与无法核实的信息需明确标注。
 - **行程地图**：需要地图访问、截图和图片处理能力。无法取得真实地图时，替代示意图必须明确标注，不能当作地图截图交付。
 - **磁盘诊断**：面向 Windows，需要 PowerShell 等只读查询能力。诊断不包含删除文件或调整系统设置；后续操作须单独确认精确目标和风险。
-- **文档润色**：日常文字修改无需运行脚本；可选的核对和提取脚本使用 Python 3.10+ 标准库。脚本可以核对文本和修改范围，但不能证明事实正确；Word/PDF 排版、OCR 和渲染检查需要相应工具。
+- **文档润色**：日常文字修改无需运行脚本；可选的核对和提取脚本使用 Python 3.10+ 标准库，可盘点结构、比较修改边界、追踪精确替换，并跨文件查找重复文本块。脚本可以核对文本和修改范围，但不能证明事实正确，也不能代替判断哪处重复该保留；Word/PDF 排版、OCR 和渲染检查需要相应工具。
 
 ## 维护与验证
 

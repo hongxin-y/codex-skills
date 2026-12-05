@@ -14,6 +14,13 @@ from pathlib import Path
 
 
 MARKER = "[TBD]"
+DOC_SUFFIXES = (".md", ".markdown", ".mdx", ".txt", ".rst")
+COMPARABLE_LENGTH_RATIO = 0.6
+REPORT_TEXT_LIMIT = 300
+INLINE_LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
+MARKUP = re.compile(r"[`*_~]+")
+ITEM_MARKER = re.compile(r"^(?:[-+*]|\d{1,9}[.)])\s+")
+HEADING_LINE = re.compile(r" {0,3}(?:#{1,6})[ \t]+\S.*")
 
 
 def digest(data: bytes) -> str:
@@ -112,6 +119,154 @@ def inventory(path: str | Path) -> dict:
                   utf8_bom=text.startswith("\ufeff"),
                   limits="No factual, semantic, schema, full Markdown or Mermaid-render verification.")
     return result
+
+
+def normalize_block(text: str) -> str:
+    """Compare on wording, not on markup, wrapping or link syntax."""
+    text = INLINE_LINK.sub(r"\1", text)
+    text = MARKUP.sub("", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    text = ITEM_MARKER.sub("", text)
+    return text.strip("| ").casefold()
+
+
+def text_blocks(text: str) -> tuple[list[dict], dict]:
+    """Body text outside fenced code; a table row or list item is one block, a paragraph may span lines."""
+    fences = scan(text)["fences"]
+    skipped = {"fence_lines": 0, "headings": 0}
+    blocks: list[dict] = []
+    kind, collected, first_line = None, [], 0
+
+    def flush() -> None:
+        nonlocal kind, collected
+        if collected:
+            body = "\n".join(collected)
+            blocks.append({"kind": kind, "line": first_line, "text": body,
+                           "normalized": normalize_block(body)})
+        kind, collected = None, []
+
+    offset = 0
+    for number, match in enumerate(re.finditer(r"[^\n]*(?:\n|$)", text), 1):
+        raw = match.group()
+        if not raw:
+            continue
+        start, offset = offset, offset + len(raw)
+        visible = (raw[1:] if raw.startswith("\ufeff") else raw).rstrip("\r\n")
+        if any(fence["start"] <= start < fence["end"] for fence in fences):
+            flush()
+            skipped["fence_lines"] += 1
+        elif not visible.strip():
+            flush()
+        elif HEADING_LINE.fullmatch(visible):
+            flush()
+            skipped["headings"] += 1
+        else:
+            stripped = visible.strip()
+            current = ("table" if stripped.startswith("|")
+                       else "list" if ITEM_MARKER.match(stripped) else "para")
+            if current == "para" and kind == "para":
+                collected.append(stripped)
+            else:
+                flush()
+                kind, collected, first_line = current, [stripped], number
+    flush()
+    return blocks, skipped
+
+
+def document_paths(entries, suffixes=DOC_SUFFIXES) -> list[Path]:
+    found = []
+    for entry in entries:
+        path = Path(entry).resolve()
+        if path.is_dir():
+            for candidate in sorted(path.rglob("*")):
+                if candidate.is_file() and candidate.suffix.lower() in suffixes:
+                    if not any(part.startswith(".") for part in candidate.relative_to(path).parts):
+                        found.append(candidate)
+        elif path.is_file():
+            found.append(path)
+        else:
+            raise ValueError(f"Path not found: {entry}")
+    unique = list(dict.fromkeys(found))
+    if not unique:
+        raise ValueError("No documents to compare; pass files or a directory with supported text files")
+    return unique
+
+
+def find_duplicates(entries, min_chars: int = 24, similarity: float = 1.0) -> dict:
+    """List text blocks shared by two or more documents without deciding which copy should stay."""
+    if min_chars < 1:
+        raise ValueError("min_chars must be a positive integer")
+    if not 0.5 <= similarity <= 1.0:
+        raise ValueError("similarity must be between 0.5 and 1.0")
+    documents, units = [], {}
+    skipped = {"fence_lines": 0, "headings": 0, "short_blocks": 0}
+    for path in document_paths(entries):
+        doc = read_document(path)
+        documents.append({"path": doc["path"], "sha256": doc["sha256"], "characters": len(doc["text"])})
+        blocks, counts = text_blocks(doc["text"])
+        skipped["fence_lines"] += counts["fence_lines"]
+        skipped["headings"] += counts["headings"]
+        for block in blocks:
+            normalized = block["normalized"]
+            if len(normalized) < min_chars:
+                skipped["short_blocks"] += 1
+                continue
+            unit = units.get((normalized, block["kind"]))
+            if unit is None:
+                unit = units[(normalized, block["kind"])] = {"normalized": normalized, "kind": block["kind"],
+                                                             "text": block["text"], "occurrences": []}
+            unit["occurrences"].append({"path": doc["path"], "line": block["line"],
+                                        "block": block["kind"], "characters": len(normalized)})
+    comparable = similarity < 1.0 and len(units) <= 4000
+    groups = []
+    for unit in sorted(units.values(), key=lambda item: (-len(item["normalized"]), item["normalized"])):
+        target = None
+        if comparable:
+            for group in groups:
+                if group["kind"] != unit["kind"]:
+                    continue
+                shorter, longer = sorted((len(group["normalized"]), len(unit["normalized"])))
+                if shorter / longer < COMPARABLE_LENGTH_RATIO:
+                    continue
+                ratio = difflib.SequenceMatcher(None, group["normalized"], unit["normalized"], autojunk=False).ratio()
+                if ratio >= similarity:
+                    target = group
+                    group["similarity"] = min(group["similarity"], ratio)
+                    break
+        if target is None:
+            groups.append({"normalized": unit["normalized"], "kind": unit["kind"], "text": unit["text"],
+                           "similarity": 1.0, "units": [unit]})
+        else:
+            target["units"].append(unit)
+    ordered = []
+    for group in groups:
+        occurrences = sorted((o for unit in group["units"] for o in unit["occurrences"]),
+                             key=lambda item: (item["path"], item["line"]))
+        if len(occurrences) >= 2:
+            ordered.append((group, occurrences))
+    ordered.sort(key=lambda item: (-len(item[1]), -len(item[0]["normalized"]), item[0]["text"]))
+    duplicates = [{"id": f"D-{index:03d}",
+                   "kind": "exact" if group["similarity"] == 1.0 else "near",
+                   "similarity": round(group["similarity"], 3),
+                   "block": group["kind"],
+                   "characters": len(group["normalized"]),
+                   "occurrences": occurrences,
+                   "text": group["text"][:REPORT_TEXT_LIMIT],
+                   "text_truncated": len(group["text"]) > REPORT_TEXT_LIMIT}
+                  for index, (group, occurrences) in enumerate(ordered, 1)]
+    return {"ok": True,
+            "sources": documents,
+            "min_chars": min_chars,
+            "similarity_threshold": similarity,
+            "near_matching": "on" if comparable else "skipped" if similarity < 1.0 else "off",
+            "counts": {"files": len(documents),
+                       "comparable_blocks": sum(len(unit["occurrences"]) for unit in units.values()),
+                       "duplicate_groups": len(duplicates),
+                       "duplicate_blocks": sum(len(item["occurrences"]) for item in duplicates),
+                       **skipped},
+            "duplicates": duplicates,
+            "limits": "Textual overlap only; it cannot decide which copy is canonical, which repetition is "
+                      "intentional, or whether differing numbers are a contradiction."}
 
 
 def section_range(text: str, selector: str) -> tuple[int, int]:
@@ -309,6 +464,11 @@ def main(argv=None) -> int:
     trace.add_argument("--plan", required=True)
     trace.add_argument("--format", choices=("json", "markdown"), default="json")
     trace.add_argument("--tbd-only", action="store_true")
+    dups = commands.add_parser("duplicates", help="List text blocks shared by two or more documents")
+    dups.add_argument("paths", nargs="+", help="Files, or directories scanned for supported text files")
+    dups.add_argument("--min-chars", type=int, default=24, help="Ignore blocks shorter than this after normalization")
+    dups.add_argument("--similarity", type=float, default=1.0, help="1.0 reports exact repeats only; lower values add near repeats")
+    dups.add_argument("--strict", action="store_true", help="Exit 1 when duplicate groups are found")
     args = parser.parse_args(argv)
     try:
         if args.command == "inventory":
@@ -317,6 +477,9 @@ def main(argv=None) -> int:
         elif args.command == "compare":
             result = compare_documents(args.baseline, args.current, args.allow_section, args.protect_from, args.protect_fences)
             code = int(not result["ok"])
+        elif args.command == "duplicates":
+            result = find_duplicates(args.paths, args.min_chars, args.similarity)
+            code = int(args.strict and bool(result["duplicates"]))
         else:
             result = build_trace(args.baseline, args.current, strict_json(read_document(args.plan)["text"]), args.tbd_only)
             if args.format == "markdown":

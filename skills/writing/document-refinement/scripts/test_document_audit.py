@@ -264,6 +264,59 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(audit.decode_cell(row.split("|")[7].strip()), edit["replacement"])
         self.assertEqual({p.name: p.read_bytes() for p in self.root.iterdir()}, before)
 
+    def test_duplicates_ignore_wrapping_markup_links_and_fences(self):
+        sentence = "超时默认 30 秒，单位与上限见请求参数页，超出后会直接返回失败。"
+        first = self.file("one.md", f"# 一\n\n{sentence}\n\n```text\n{sentence}\n```\n")
+        second = self.file("two.md", "# 二\n\n## 参数\n\n超时默认 30 秒，单位与上限见[请求参数页](params.md)，超出后会直接返回失败。\n")
+        result = audit.find_duplicates([str(self.root)], min_chars=12)
+        self.assertEqual(result["counts"]["duplicate_groups"], 1)
+        group = result["duplicates"][0]
+        self.assertEqual((group["id"], group["kind"], group["block"]), ("D-001", "exact", "para"))
+        self.assertEqual([Path(o["path"]) for o in group["occurrences"]], [first.resolve(), second.resolve()])
+        self.assertEqual([o["line"] for o in group["occurrences"]], [3, 5])
+        self.assertEqual(result["counts"]["fence_lines"], 3)
+
+    def test_duplicates_near_match_is_opt_in(self):
+        self.file("a.md", "部署前必须确认数据库备份完成，灰度开关打开，回滚脚本演练通过。\n")
+        self.file("b.md", "部署前必须确认数据库备份已完成，灰度开关已打开，回滚脚本已经演练通过。\n")
+        self.assertEqual(audit.find_duplicates([str(self.root)], min_chars=8)["counts"]["duplicate_groups"], 0)
+        near = audit.find_duplicates([str(self.root)], min_chars=8, similarity=0.85)
+        self.assertEqual([g["kind"] for g in near["duplicates"]], ["near"])
+        self.assertLess(near["duplicates"][0]["similarity"], 1.0)
+        self.assertGreaterEqual(near["duplicates"][0]["similarity"], 0.85)
+
+    def test_duplicates_do_not_merge_different_block_kinds(self):
+        self.file("doc.md", "| 端口占用 |\n\n- 端口占用\n\n端口占用\n")
+        result = audit.find_duplicates([str(self.root)], min_chars=4)
+        self.assertEqual(result["counts"]["comparable_blocks"], 3)
+        self.assertEqual(result["counts"]["duplicate_groups"], 0)
+
+    def test_duplicates_cli_reports_groups_and_is_read_only(self):
+        body = "超时默认 30 秒，单位与上限见请求参数页，超出后直接返回失败。\n"
+        self.file("one.md", body)
+        self.file("two.md", body)
+        before = {p.name: p.read_bytes() for p in self.root.iterdir()}
+        command = [sys.executable, "-B", str(Path(audit.__file__)), "duplicates", str(self.root), "--min-chars", "10", "--strict"]
+        result = subprocess.run(command, capture_output=True)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["duplicates"][0]["id"], "D-001")
+        self.assertEqual(report["counts"]["duplicate_blocks"], 2)
+        clean = subprocess.run([sys.executable, "-B", str(Path(audit.__file__)), "duplicates", str(self.root), "--min-chars", "200", "--strict"], capture_output=True)
+        self.assertEqual(clean.returncode, 0, clean.stderr)
+        self.assertEqual({p.name: p.read_bytes() for p in self.root.iterdir()}, before)
+
+    def test_duplicates_reject_invalid_arguments(self):
+        self.file("doc.md", "内容足够长的一段正文，用来避免短块被跳过。\n")
+        for kwargs in ({"min_chars": 0}, {"similarity": 0.4}):
+            with self.subTest(**kwargs), self.assertRaises(ValueError):
+                audit.find_duplicates([str(self.root)], **kwargs)
+        with self.assertRaises(ValueError):
+            audit.find_duplicates([str(self.root / "missing.md")])
+        (self.root / "empty").mkdir()
+        with self.assertRaises(ValueError):
+            audit.find_duplicates([str(self.root / "empty")])
+
     def test_utf8_source_text(self):
         data = "# 原稿\r\n原句 😀\r\n"
         self.assertEqual(source.extract_source(self.file("source.md", data))["text"], data)

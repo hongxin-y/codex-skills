@@ -13,10 +13,11 @@ python scripts/document_audit.py compare BEFORE.md CURRENT.md --allow-section "#
 python scripts/document_audit.py compare BEFORE.md CURRENT.md --protect-from "## Appendix" --protect-fences
 python scripts/document_audit.py trace BASE.md CURRENT.md --plan EDITS.json --format json
 python scripts/document_audit.py trace BASE.md CURRENT.md --plan EDITS.json --format markdown --tbd-only
+python scripts/document_audit.py duplicates docs/ --min-chars 24 --similarity 0.9
 python -B scripts/test_document_audit.py
 ```
 
-这些是相对技能目录的示例。`compare` 成功返回 0，不符合选择的保护条件返回 1；解析、路径或选择器错误返回 2。`inventory --strict` 在代码块未闭合或 fenced JSON 语法错误时返回 1，措辞候选不会导致失败。
+这些是相对技能目录的示例。`compare` 成功返回 0，不符合选择的保护条件返回 1；解析、路径或选择器错误返回 2。`duplicates` 默认总是返回 0，加 `--strict` 时发现重复组返回 1；`inventory --strict` 在代码块未闭合或 fenced JSON 语法错误时返回 1，措辞候选不会导致失败。
 
 ## 输入与范围限制
 
@@ -28,7 +29,7 @@ python -B scripts/test_document_audit.py
 
 格式转换后的纯文本一致，不证明原 Word/PDF 的布局、脚注、批注和图片均保留。按任务使用格式专用工具并检查成品，不能据文本提取宣称完整还原。截图文字须核对不确定的识别结果。
 
-## 三种检查
+## 四种检查
 
 **盘点**：`inventory` 列出标题、字面 `[TBD]`、围栏、JSON 语法问题与少量待检查措辞。代码例子中的 `[TBD]` 不一定是真实待填事项；工具会标记它是否位于围栏中，但业务分类仍需人工完成。其他占位写法不在本脚本的自动统计范围内。
 
@@ -62,10 +63,12 @@ JSON 输出保留确切源字符串、前后位置、基线哈希、原始占位
 
 保持基线不变，连续编辑更新明确计划；新增部分不追记成原始占位符。换用新基线时说明核对范围已经变化。若有维护中的旧格式 JSON，先确认其偏移单位和字段定义，不能直接套用本脚本的结构。
 
+**重复检查**：`duplicates` 扫描一个或多个文件、目录中的 Markdown/纯文本，把正文切成段落、表格行和清单项，按归一化文本分组（忽略换行、Markdown 标记、链接地址和列表符号），列出出现在两处以上的文本块及其文件、行号和字符数。默认只报完全相同的重复；`--similarity 0.9` 才把措辞相近的块也归为一组，`--min-chars` 控制短块下限。它只报告文本重合，不判断该不该删、哪处是正本，也不区分有意重复与口径冲突（数字不同的近似块同样以 `near` 列出，需人工核对）。
+
 ## 人工复核与测试
 
 检查措辞前后的主体、情态、否定、数字、时间、条件、例外与证据强度；对照上下文中的同名概念、例子、公式和表格。技术图要核对节点、连线、分支、循环和入口出口；图能渲染不等于业务语义正确，代码块一致也不等于渲染成功。
 
-脚本改动后运行随附回归测试。测试涵盖 Unicode、换行、越界修改、过期哈希、重复标题、围栏、部分／新增／删除占位符、对照表还原与提取格式。它验证实现的这些行为，不评价一篇文档是否自然或事实是否成立。
+脚本改动后运行随附回归测试。测试涵盖 Unicode、换行、越界修改、过期哈希、重复标题、围栏、部分／新增／删除占位符、去重分组与其命令行、对照表还原与提取格式。它验证实现的这些行为，不评价一篇文档是否自然或事实是否成立。
 
 交付时使用窄而准确的结论，例如“指定章节之外保持一致”“46 项替换文本与源切片相等”“JSON 语法通过”。说明实质含义仍经人工复核，而不要说脚本已证明没有幻觉、符合全部要求或完全无风险。

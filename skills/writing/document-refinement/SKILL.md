@@ -1,16 +1,17 @@
 ---
 name: document-refinement
-description: Polish and progressively refine documents, reports, proposals, emails and explanatory text in Chinese or English. Use for source-preserving edits, removing formulaic AI-style or writing-process narration, filling selected TBDs, checking consistency, or verifying exact change boundaries. Handles wording and content refinement, not format-specific Office/PDF layout, independent fact certification, or sending/publishing documents.
+description: Polish and progressively refine documents, reports, proposals, emails and explanatory text in Chinese or English. Use for source-preserving edits, removing formulaic AI-style or writing-process narration, trimming low-value notes, subheads and small print, deduplicating a full document or document set in favor of links, filling selected TBDs, checking consistency, or verifying exact change boundaries. Handles wording and content refinement, not format-specific Office/PDF layout, independent fact certification, or sending/publishing documents.
 ---
 
 # 通用文档润色与渐进完善
 
-把文档改得自然、准确、适合读者，同时保留原意和用户确认的内容。去除的是空泛表达、重复铺垫和写作过程旁白，不是必要的业务步骤、事实限制或不确定性。保留文档原有语言，除非用户要求翻译。
+把文档改得自然、准确、适合读者，同时保留原意和用户确认的内容。去除的是空泛表达、重复铺垫、写作过程旁白，以及不改变读者判断的说明和小字；完整文档或多文档系统中的整段重复内容改为指向正本的链接。保留的是必要的业务步骤、事实限制和不确定性。保留文档原有语言，除非用户要求翻译。
 
 ## 按这次请求选择工作范围
 
 - **检查、解释、指出问题**：读原文并给出可定位的结论，不直接修改文件。
 - **润色、去 AI 味**：调整表达，不改变事实、承诺、适用范围或条件。
+- **删减小字、去重**：逐条判断说明和小字是否改变读者的判断或操作，保留有信息量的、删掉装饰和复述；整份文档或多文档体系再去重，单条文本和单封邮件只清理空话。
 - **补充、融合、渐进完善**：只处理本次指定的内容；区分原文、用户决定、合理推断和新建议。
 - **原样复制、只改格式**：保留正文措辞；编号、标题层级或换行需要适配时明确说明。发现原文问题，单独报告，不借机修订。
 
@@ -25,6 +26,8 @@ description: Polish and progressively refine documents, reports, proposals, emai
 ## 按需读取指南
 
 - 润色、压缩、调整语气或去 AI 味前，读 [自然表达与文体](references/natural-language.md)。重点保护情态、数字、时间、否定、例外和职责，不把“简短”变成信息缺失。
+- 判断副标题、小字、括号说明、提示条或脚注该不该留时，读 [删减无效说明与小字](references/noise-trimming.md)。删减不等于把限制藏起来。
+- 处理整份文档或多文档体系的重复内容、把重复换成链接，或判断两处相近内容是不是同一事实前，读 [完整文档与多文档系统的去重](references/deduplication.md)。链接在交付载体上不可用时，按其中的压缩规则处理。
 - 融合版本、补充内容、填写占位符或核对依据时，读 [渐进完善与依据](references/progressive-editing.md)。保留好原文，未知内容才用 `[TBD]`，不制造事实和额外要求。
 - 使用脚本，或承诺“逐字一致”“只改这些部分”“没有漏项”前，读 [确定性核对](references/verification.md)。说明核对范围，不能把脚本通过等同于内容正确。
 
@@ -36,13 +39,29 @@ description: Polish and progressively refine documents, reports, proposals, emai
 
 最终交付简要说明实际改动、未处理事项和核对限制。若用户只要成稿，就不要附冗长修改报告。若用户要求问题单放在文件外，严格分开。没有实质问题时说明无需继续改，不为展示进度反复换同义词或新增流程。
 
+## 删减无效说明与小字
+
+副标题、小字、括号注释、辅助文案和脚注既不是默认保留，也不是默认删除。逐条问三件事：删掉后读者会不会做错事或误解；这条信息在别处是否已有更完整的说明；它约束的是判断和操作，还是只在装饰版面。
+
+单位、口径、适用范围、失败后果、权限、法律与安全提示要保留。把标题换个说法的复述、对仗式装饰副标题、与正文重复的“仅供参考”要删。同一限制只在一处详细说明，其他位置给一句可执行的短句或指向那一处。删减不得让读者失去唯一的单位说明、例外或警告；重要限制只能靠小字承载时，并入正文，而不是继续缩小字号。
+
+判断依据、保留清单和禁止做法见 [删减无效说明与小字](references/noise-trimming.md)。
+
+## 完整文档与多文档系统的去重
+
+对一份成稿或多篇文档组成的体系可以消除重复，单条文本和单封邮件不做。先按语义分清重复的是同一事实、同一字段说明、同一限制还是同一示例，再选一个正本（读者第一个会打开、内容最完整、有稳定锚点的那处），把其余位置改成一句上下文加链接。
+
+措辞不同但数字或适用范围不同的两处是口径冲突，不是重复，要核对并单独报告。执行摘要与详细说明、关键安全警告、面向不同角色或版本的说明属于有意重复，保留并核对一致。交付载体读不到链接时（PDF、打印、邮件），压缩成一句完整表述，不硬删。
+
+先跑 `document_audit.py duplicates` 找候选，它只报告文本重合，不判断该不该删。判定标准、选正本和链接写法见 [完整文档与多文档系统的去重](references/deduplication.md)。
+
 ## 可复用的本地核对工具
 
 独立附带 Python 3.10+ 标准库脚本，不依赖其他技能、网络、模型或原项目：
 
 - `scripts/source_text.py`：从支持的文本、HTML、DOCX 和 HTML-in-MIME 导出文件提取可定位文本；不替代 OCR、排版检查或修订视图。
-- `scripts/document_audit.py`：盘点标题、`[TBD]` 和代码块；检查限定区域之外是否未改；根据明确修改计划提取原文一致的替换对照表。
-- `scripts/test_document_audit.py`：对字符位置、边界、占位符映射、表格还原和提取器做回归测试。
+- `scripts/document_audit.py`：盘点标题、`[TBD]` 和代码块；检查限定区域之外是否未改；根据明确修改计划提取原文一致的替换对照表；在多份文档中列出精确与近似重复的文本块及其位置。
+- `scripts/test_document_audit.py`：对字符位置、边界、占位符映射、表格还原、去重分组和提取器做回归测试。
 
 核对与提取脚本只读输入、输出结果；测试仅在临时目录创建样例。实际修改使用环境支持的编辑工具。有维护中的对照表或 JSON 时，与当前正文同步；不要为每个小改动新增这些文件。核对产物可能包含敏感原文，沿用来源的访问范围，不默认放进对外成稿。
 
